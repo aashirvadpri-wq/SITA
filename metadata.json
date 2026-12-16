@@ -1,0 +1,6 @@
+{
+  "name": "SITA — School Management System",
+  "description": "SITA school administration platform for DR. RAJENDRA PRASAD GYANDEEP VIDYALAYA: permanent student registry, class-wise marks entry (NUR to 10th), smart digital marksheets, admit cards, and Excel/PDF exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

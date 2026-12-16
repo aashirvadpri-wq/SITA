@@ -1,0 +1,630 @@
+{
+  "entities": {
+    "SchoolProfile": {
+      "title": "SchoolProfile",
+      "description": "Permanent school configuration including institution identity, principal details, logo, and authority signatures.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "schoolTagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "schoolAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "schoolContact": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "principalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "examControllerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "currentSession": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "principalSigDataUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "examControllerSigDataUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "schoolName",
+        "principalName",
+        "currentSession",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassConfig": {
+      "title": "ClassConfig",
+      "description": "Class teacher name and signature configuration per grade level (NUR to 10).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classKey": {
+          "type": "string",
+          "enum": ["NUR", "LKG", "UKG", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+          "maxLength": 10
+        },
+        "classTeacherName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "classTeacherSigDataUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "classKey",
+        "classTeacherName",
+        "classTeacherSigDataUrl",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Complete permanent student profile with identity, parental Aadhaar, APAAR, PEN, and contact records.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "enum": ["NUR", "LKG", "UKG", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+          "maxLength": 10
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "rollNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "dob": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Male", "Female", "Other", ""],
+          "maxLength": 12
+        },
+        "aparId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "aadharNo": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "penNo": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fatherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "fatherAadhar": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "motherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "motherAadhar": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "contactNo": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "session": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "hasPhoto": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "className",
+        "section",
+        "rollNo",
+        "dob",
+        "gender",
+        "aparId",
+        "aadharNo",
+        "penNo",
+        "fatherName",
+        "fatherAadhar",
+        "motherName",
+        "motherAadhar",
+        "address",
+        "contactNo",
+        "session",
+        "hasPhoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentPhoto": {
+      "title": "StudentPhoto",
+      "description": "Compressed student passport photograph stored separately for query efficiency.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentId",
+        "photoDataUrl",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Exam term definition and admit card timetable instructions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "session": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["Annual", "Half-Yearly", "Quarterly", "Unit Test"],
+          "maxLength": 30
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "timetableNote": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "examName",
+        "session",
+        "examType",
+        "startDate",
+        "endDate",
+        "instructions",
+        "timetableNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Marksheet": {
+      "title": "Marksheet",
+      "description": "Permanent exam marksheet record per student and exam term with numeric marks and grade subjects.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "session": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "className": {
+          "type": "string",
+          "enum": ["NUR", "LKG", "UKG", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+          "maxLength": 10
+        },
+        "subjectMarks": {
+          "type": "object",
+          "description": "Bounded map of subject codes to mark breakdowns"
+        },
+        "gradeMarks": {
+          "type": "object",
+          "description": "Bounded map of co-scholastic grade subjects"
+        },
+        "totalObtained": {
+          "type": "number"
+        },
+        "totalMax": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "overallGrade": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "resultStatus": {
+          "type": "string",
+          "enum": ["PASS", "PROMOTED", "NEEDS IMPROVEMENT", "COMPARTMENT", "ABSENT"],
+          "maxLength": 30
+        },
+        "attendanceDays": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "totalWorkingDays": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "remark": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "issueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentId",
+        "examId",
+        "examName",
+        "session",
+        "className",
+        "subjectMarks",
+        "gradeMarks",
+        "totalObtained",
+        "totalMax",
+        "percentage",
+        "overallGrade",
+        "resultStatus",
+        "attendanceDays",
+        "totalWorkingDays",
+        "remark",
+        "issueDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IntakeForm": {
+      "title": "IntakeForm",
+      "description": "Shareable non-PII public mobile form configuration owned by a school administrator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "formCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "currentSession": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "formCode",
+        "schoolName",
+        "currentSession",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IntakeSubmission": {
+      "title": "IntakeSubmission",
+      "description": "Mobile student registration and passport photo submission awaiting admin import/merge.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "formCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "enum": ["NUR", "LKG", "UKG", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+          "maxLength": 10
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "rollNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "dob": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Male", "Female", "Other", ""],
+          "maxLength": 12
+        },
+        "aparId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "aadharNo": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "penNo": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fatherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "fatherAadhar": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "motherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "motherAadhar": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "contactNo": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "session": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "saved"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "formCode",
+        "name",
+        "className",
+        "section",
+        "rollNo",
+        "dob",
+        "gender",
+        "aparId",
+        "aadharNo",
+        "penNo",
+        "fatherName",
+        "fatherAadhar",
+        "motherName",
+        "motherAadhar",
+        "address",
+        "contactNo",
+        "session",
+        "photoDataUrl",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/schoolProfiles/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolProfile" },
+      "description": "Primary school profile owned by authenticated school administrator."
+    },
+    "/schoolProfiles/{schoolId}/classConfigs/{classKey}": {
+      "schema": { "$ref": "#/entities/ClassConfig" },
+      "description": "Class teacher name and signature settings per class (NUR to 10)."
+    },
+    "/schoolProfiles/{schoolId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Permanent student admission and identity records."
+    },
+    "/schoolProfiles/{schoolId}/studentPhotos/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentPhoto" },
+      "description": "Separate photo documents for student portraits."
+    },
+    "/schoolProfiles/{schoolId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exam schedules and admit card instructions."
+    },
+    "/schoolProfiles/{schoolId}/marksheets/{marksheetId}": {
+      "schema": { "$ref": "#/entities/Marksheet" },
+      "description": "Student marksheets per exam term."
+    },
+    "/intakeForms/{formCode}": {
+      "schema": { "$ref": "#/entities/IntakeForm" },
+      "description": "Shareable non-PII mobile form link metadata."
+    },
+    "/intakeForms/{formCode}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/IntakeSubmission" },
+      "description": "Mobile form student submissions isolated from public reads."
+    }
+  }
+}
